@@ -25,6 +25,13 @@ app = Flask(__name__)
 # requests stay fast (loading DistilBERT/MiniLM per-request would be slow).
 compressor = SemanticCompressor()
 
+# Public demos: cap input size so one request cannot hog the CPU.
+MAX_CHARS = 5000
+
+# In production (gunicorn --preload) load the models once at startup.
+if os.environ.get("WARM_UP_ON_IMPORT") == "1":
+    compressor.warm_up()
+
 
 @app.route("/")
 def index():
@@ -38,6 +45,9 @@ def compress():
 
     if not text:
         return jsonify({"error": "Please provide some text to compress."}), 400
+
+    if len(text) > MAX_CHARS:
+        return jsonify({"error": f"Text is too long. Please keep it under {MAX_CHARS} characters."}), 413
 
     try:
         result = compressor.compress(text)

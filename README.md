@@ -26,6 +26,10 @@ and Sentiment Analysis."*
 - Four evaluation metrics (CR, RR, SS, SC) computed automatically.
 - A Flask web app for interactive use, plus a command-line evaluation harness.
 
+## Live demo
+
+The web interface can be hosted as a free Hugging Face Space so anyone can try the model in a browser, with no install. A `Dockerfile` is included. Setup steps are in [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ## How It Works (Pipeline)
 
 ```
