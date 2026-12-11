@@ -1,5 +1,10 @@
 # Semantic Text Compression & Sentiment Analysis
 
+![Python](https://img.shields.io/badge/python-3.9%E2%80%933.12-blue)
+![Flask](https://img.shields.io/badge/Flask-web%20demo-000000)
+![Transformers](https://img.shields.io/badge/MiniLM%20%2B%20DistilBERT-NLP-ffcc00)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 A lightweight semantic text compression framework that removes redundant
 sentences from text while preserving its meaning and emotional tone. Instead
 of compressing at the byte level like ZIP or Huffman coding, it compresses at
@@ -73,7 +78,7 @@ semantic-text-compression/
 
 ## Requirements
 
-- Python 3.9 or newer
+- Python 3.9 to 3.12 (the pinned `torch==2.4.1` has no wheels for Python 3.13)
 - The packages listed in `requirements.txt`:
   `flask`, `nltk`, `numpy`, `scikit-learn`, `sentence-transformers`,
   `transformers`, `torch`
@@ -110,7 +115,7 @@ because the scripts import the core module as `src.semantic_compression`.
 python app.py
 ```
 
-Then open `http://127.0.0.1:5000/` in a browser. Paste a paragraph, click
+Then open `http://127.0.0.1:5000/` in a browser. The server binds to localhost only. Set `FLASK_DEBUG=1` to enable Flask debug mode for development. Paste a paragraph, click
 **Run Compression**, and the page shows the compressed text, the three metric
 cards (CR, RR, SS), and the sentiment label before and after.
 
@@ -187,3 +192,14 @@ best-performing values reported in the paper's clustering evaluation
 - Short paragraphs (5–7 sentences) show modest redundancy reduction. Longer,
   more repetitive text (like full product or movie reviews) compresses more,
   closer to the numbers reported in the paper.
+
+## Limitations
+
+- Compression is extractive: it keeps whole sentences and never rewrites them.
+- Sentiment consistency uses a binary POSITIVE / NEGATIVE classifier, so mixed or neutral text is forced into one label.
+- The first run downloads the models, and loading them takes a few seconds on CPU.
+- Results depend on the clustering threshold (0.6 by default). Tune it for your text.
+
+## License
+
+Released under the [MIT License](LICENSE).

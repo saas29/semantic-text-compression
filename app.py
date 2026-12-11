@@ -13,6 +13,8 @@ Run locally:
 Then open http://127.0.0.1:5000/ in a browser.
 """
 
+import os
+
 from flask import Flask, jsonify, render_template, request
 
 from src.semantic_compression import SemanticCompressor
@@ -49,4 +51,8 @@ if __name__ == "__main__":
     # Warm up the models once, before serving requests, so the first
     # request from the UI isn't stuck waiting on a cold model load.
     compressor.warm_up()
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    # Bind to localhost only and keep the Werkzeug debugger off by default;
+    # debug mode exposed on 0.0.0.0 would allow remote code execution.
+    # Opt in with: FLASK_DEBUG=1 python app.py
+    debug = os.environ.get("FLASK_DEBUG") == "1"
+    app.run(host="127.0.0.1", port=5000, debug=debug)

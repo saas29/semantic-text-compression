@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Outputs / data
+evaluation_results.csv
+*.csv
+
+# Model caches
+.cache/
+
+# Env / OS / editor
+.env
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
